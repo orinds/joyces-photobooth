@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="SNAPTOGETHER — a retro-inspired browser photobooth for solo photos, photo strips, and Instax-style prints." name="description"/>
+  <title>
+   Prototype 1 — Joyce's Photo Booth
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="top">
+   <div>
+    <div class="brand">
+     Joyce's
+     <span>
+      Photobooth
+     </span>
+     ♡
+    </div>
+    <div class="tagline">
+     SHEESHABLES
+    </div>
+   </div>
+   <div class="live">
+    YOUR PHOTO CORNER
+   </div>
+  </header>
+  <main>
+   <section class="screen active" id="home">
+    <div class="hero">
+     <div>
+      <div class="eyebrow">
+       YOUR OWN LITTLE PHOTO STUDIO
+      </div>
+      <h1>
+       Say cheese.
+       <br/>
+       <i>
+        Stay a while.
+       </i>
+      </h1>
+      <p class="sub">
+       A little camera, a little chaos, a whole lot of memories. Make a photo strip, save the silly moments, and keep your favorite people close.
+      </p>
+      <div class="choices">
+       <button class="choice" id="solo">
+        <span>
+         ♡
+        </span>
+        <strong>
+         Just me
+        </strong>
+        <small>
+         SOLO LAMANG
+        </small>
+       </button>
+       <button class="choice" id="duo">
+        <span>
+         ♡ ♡
+        </span>
+        <strong>
+         You + me
+        </strong>
+        <small>
+         CHARIZZZ
+        </small>
+       </button>
+      </div>
+      <p class="tiny" style="margin-top:15px">
+       NO PERFECT POSES REQUIRED. JUST BE YOU.
+      </p>
+     </div>
+     <div class="heroart">
+<img class="hero-reference" src="assets/photobooth-hero.png" alt="Warm brown hand-drawn illustration of Joyce’s Photobooth"/>
+     </div>
+    </div>
+   </section>
+   <section class="screen" id="invite">
+    <button class="secondary back" data-back="home">
+     ← Back to start
+    </button>
+    <div class="eyebrow">
+     A TWO-PERSON KIND OF MEMORY
+    </div>
+    <h1>
+     Better together.
+     <br/>
+     <i>
+      Even from afar.
+     </i>
+    </h1>
+    <p class="sub">
+     Create a booth, then send an invite to your favorite person. They'll open it on their own device.
+    </p>
+    <div class="panel">
+     <h2>
+      Invite your person ♡
+     </h2>
+     <label class="muted" for="nickname">
+      Your name (optional)
+     </label>
+     <input class="field" id="nickname" placeholder="e.g. Alex"/>
+     <div class="btnrow">
+      <button class="primary" id="makeInvite">
+       Create an invite link ↗
+      </button>
+     </div>
+     <div class="hidden" id="inviteOut">
+      <p class="muted">
+       Your invitation is ready to share.
+      </p>
+      <input class="field" id="inviteUrl" readonly=""/>
+      <div class="btnrow">
+       <button class="primary" id="copyInvite">
+        Copy invite link
+       </button>
+       <button class="secondary" id="shareInvite">
+        Share…
+       </button>
+      </div>
+     </div>
+     <div class="notice">
+      Project limitation: this generates a shareable invitation URL, but connecting two live cameras requires a shared backend and real-time signaling. The invitation alone does not synchronize devices.
+     </div>
+    </div>
+    <div class="panel">
+     <h2>
+      Want to try it now?
+     </h2>
+     <p class="muted">
+      Continue to the local booth on this device.
+     </p>
+     <button class="secondary" id="localDuo">
+      Continue on this device
+     </button>
+    </div>
+   </section>
+   <section class="screen" id="setup">
+    <button class="secondary back" data-back="home">
+     ← Change session
+    </button>
+    <nav class="steps" aria-label="Photobooth steps">
+     <button class="step active" type="button" data-step="camera">01 · CAMERA</button>
+     <button class="step" type="button" data-step="capture">02 · CAPTURE</button>
+     <button class="step" type="button" data-step="pick">03 · PICK & CREATE</button>
+    </nav>
+    <div class="eyebrow">
+     GET COMFY, GET CUTE
+    </div>
+    <h1>
+     PARANG
+     <br/>
+     <i>
+      LEJET
+     </i>
+    </h1>
+    <p class="sub">
+     Allow camera access, check your framing, and get ready for 10 photos with a 3-second countdown before each shot.
+    </p>
+    <div class="camgrid">
+     <div class="viewport">
+      <video autoplay="" id="feed" muted="" playsinline="">
+      </video>
+      <div class="cameraPrompt" id="cameraPrompt">
+       <div style="font-size:42px">
+        ◎
+       </div>
+       <b style="font-family:Georgia,serif;font-size:20px">
+        Your camera goes here
+       </b>
+       <p class="muted">
+        Allow camera access to see yourself
+        <br/>
+        and start your session.
+       </p>
+      </div>
+      <div class="count hidden" id="countdown">
+       3
+      </div>
+     </div>
+     <div class="panel" style="margin-top:0">
+      <div class="eyebrow">
+       SESSION DETAILS
+      </div>
+      <div class="statgrid" style="grid-template-columns:1fr 1fr">
+       <div class="stat">
+        <strong>
+         10
+        </strong>
+        <small>
+         PHOTOS
+        </small>
+       </div>
+       <div class="stat">
+        <strong>
+         3s
+        </strong>
+        <small>
+         COUNTDOWN
+        </small>
+       </div>
+      </div>
+      <label class="muted" for="mirrorMode" style="display:block;margin-top:15px">
+       Camera orientation
+      </label>
+      <select class="field" id="mirrorMode">
+       <option value="normal">Not inverted (normal)</option>
+       <option value="mirrored">Inverted / mirrored</option>
+      </select>
+      <p class="tiny">Choose whether your preview and saved photos should be mirrored.</p>
+      <label class="muted" for="facing">
+       Camera lens
+      </label>
+      <select class="field" id="facing">
+       <option value="user">
+        Front camera
+       </option>
+       <option value="environment">
+        Back camera
+       </option>
+      </select>
+      <label style="display:block;margin-top:15px;font-size:12px">
+       <input checked="" id="recordVideo" type="checkbox"/>
+       Record behind-the-scenes video
+      </label>
+      <p class="tiny">
+       browser will ask for camera permission. Video recording depends on browser support. Keep this page open while capturing.
+      </p>
+      <div class="btnrow">
+       <button class="primary" id="enableCamera">
+        Enable camera
+       </button>
+       <button class="primary hidden" id="startCapture">
+        Start my session 
+       </button>
+      </div>
+      <div class="muted" id="captureStatus" role="status" style="margin-top:10px">
+      </div>
+     </div>
+    </div>
+    <div class="hidden" id="captureProgress">
+     <div class="progress">
+      <div id="progressFill">
+      </div>
+     </div>
+     <div class="muted" id="progressLabel">
+      Getting ready…
+     </div>
+    </div>
+   </section>
+   <section class="screen" id="select">
+    <button class="secondary back" data-back="setup">
+     ← Camera
+    </button>
+    <nav class="steps" aria-label="Photobooth steps">
+     <button class="step" type="button" data-step="camera">01 · CAMERA</button>
+     <button class="step" type="button" data-step="capture">02 · CAPTURE</button>
+     <button class="step active" type="button" data-step="pick">03 · PICK & CREATE</button>
+    </nav>
+    <div class="eyebrow">
+     THE HARD PART: PICKING FAVORITES
+    </div>
+    <h1>
+     These are
+     <i>
+      so you.
+     </i>
+    </h1>
+    <p class="sub">
+     Choose any photos from your 10 shots. Pick a layout below and arrange your favorites without leaving this page.
+    </p>
+    <div class="editor-workspace">
+     <div class="editor-left">
+    <div class="statgrid">
+     <div class="stat">
+      <strong id="pickedCount">
+       0
+      </strong>
+      <small>
+       SELECTED
+      </small>
+     </div>
+     <div class="stat">
+      <strong>
+       10
+      </strong>
+      <small>
+       MEMORIES MADE
+      </small>
+     </div>
+     <div class="stat">
+      <strong id="videoStatus">
+       OFF
+      </strong>
+      <small>
+       VIDEO
+      </small>
+     </div>
+    </div>
+    <div class="eyebrow">
+     YOUR PHOTO ROLL
+    </div>
+    <div class="gallery" id="gallery">
+    </div>
+    <div class="panel">
+     <h2>
+      Give them a little glow
+     </h2>
+     <p class="muted">
+      Try a filter before making your print.
+     </p>
+     <div class="filters">
+      <button class="filter active" data-filter="none">
+       Original
+      </button>
+      <button class="filter" data-filter="warm">
+       Warm film
+      </button>
+      <button class="filter" data-filter="mono">
+       B&amp;W
+      </button>
+      <button class="filter" data-filter="pink">
+       Rosy
+      </button>
+      <button class="filter" data-filter="dream">
+       Dreamy
+      </button>
+      <button class="filter" data-filter="vintage">
+       Vintage
+      </button>
+     </div>
+    </div>
+    <div class="panel creator-panel">
+     <div class="eyebrow">PICK YOUR PRINT</div>
+     <h2>Choose a layout</h2>
+     <p class="muted">Pick your favorite photos above, then choose how you want them arranged.</p>
+     <div class="choices layout-options">
+      <button class="choice layout-choice active" data-layout="3"><strong>3 strips</strong><small>Three photo frames</small></button>
+      <button class="choice layout-choice" data-layout="4"><strong>4 strips</strong><small>Four photo frames</small></button>
+      <button class="choice layout-choice" data-layout="6"><strong>6 strips</strong><small>Six photo frames</small></button>
+     </div>
+     <label class="muted" for="stripStyle" style="display:block;margin-top:18px">Print design</label>
+     <select class="field" id="stripStyle">
+       <option value="vintage_camera">Vintage Camera</option>
+       <option value="raw_memories">Raw Memories</option>
+       <option value="special_day">Special Day</option>
+      </select>
+     <button class="secondary instax-add" type="button" id="addInstax" aria-expanded="false">＋ Add an Instax</button>
+     <div id="instaxOptions" class="hidden">
+      <p class="muted">Choose an Instax design and one photo for your print.</p>
+      <label class="muted" for="instaxStyle">Instax design</label>
+      <select class="field" id="instaxStyle">
+        <option value="ocean">Ocean Polaroid</option>
+        <option value="spiderman">Spider-Man Polaroid</option>
+        <option value="heart">Heart Polaroid</option>
+       </select>
+      <div class="gallery instax-gallery" id="instaxGallery"></div>
+      <p class="tiny" id="instaxLabel">Select a photo for your Instax print.</p>
+     </div>
+    </div>
+    <div class="btnrow">
+     <button class="primary" id="downloadStrip">Save my print ↓</button>
+     <button class="secondary hidden" id="downloadInstax">Save Instax ↓</button>
+     <button class="secondary" id="retake">Retake photos</button>
+    </div>
+    <div class="panel">
+     <h2>Behind the scenes</h2>
+     <p class="muted">The unfiltered, giggly, very-you bits.</p>
+     <div class="btnrow" id="videoActions"><span class="tiny">Video is available after a successful recording.</span></div>
+    </div>
+     </div>
+     <aside class="editor-right">
+      <div class="live-card print-live-card">
+       <div class="live-card-head"><span class="live-dot"></span> LIVE PRINT PREVIEW</div>
+       <p class="tiny">Your print updates as you choose photos, filters, and layouts.</p>
+       <div class="creator-preview">
+        <div>
+         <div class="eyebrow">PHOTO STRIP</div>
+         <div class="preview" id="printPreview"><div class="muted">Choose photos to see your print.</div></div>
+        </div>
+        <div class="instax-preview-wrap hidden" id="instaxPreviewWrap">
+         <div class="eyebrow">INSTAX PRINT</div>
+         <div class="preview" id="instaxPreview"></div>
+        </div>
+       </div>
+      </div>
+     </aside>
+    </div>
+    <div class="btnrow main-return-row">
+     <button class="secondary" id="backMainPage" type="button">← Back to Main Page</button>
+    </div>
+   </section>
+
+  </main>
+  <footer class="foot">
+   <span>
+    JOYCE'S BOOTH
+   </span>
+   <span>
+    idk what to put here tbh
+   </span>
+  </footer>
+  <script defer="" src="js/app.js">
+  </script>
+ </body>
+</html>
+
